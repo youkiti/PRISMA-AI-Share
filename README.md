@@ -100,6 +100,7 @@ Reference labels were re-used without modification from the consensus PRISMA 202
 | [`analysis/build_leaderboard.py`](analysis/build_leaderboard.py) | Aggregator that reads the manifest + each unified JSON + pricing toml |
 | [`analysis/`](analysis/) | Manuscript-aligned scripts: `aggregate_table2_runtime_cost.py`, `compute_validation_ci.py`, `item_level_error_profile.py`, license filters |
 | [`api_pipeline/prisma_evaluator/`](api_pipeline/prisma_evaluator/) | Minimal CLI + config used by the manuscript-aligned scripts |
+| [`prompts/`](prompts/) | Copy-and-paste PRISMA 2020 checker prompt for chat assistants (replaces the former ChatGPT GPTs) |
 | [`checklists/canonical/`](checklists/canonical/) | PRISMA 2020 (main + abstract) in JSON / MD / YAML (canonical source of truth) |
 | [`data/pricing/`](data/pricing/) | `model_pricing.toml` consumed by the leaderboard and Table 2 scripts |
 | [`figures/`](figures/) | Source SVG/PNG assets and generation scripts for manuscript Figures 1-4 |
@@ -127,13 +128,13 @@ Required variables (defined in `environment/.env.example`):
 
 For the leaderboard regenerator the only requirement is Python with `pyyaml` and `tomllib` (stdlib on 3.11+).
 
-## Try it without code (ChatGPT GPTs)
+## Try it without code (copy-and-paste prompt)
 
-The evaluation prompt is also published as a ChatGPT GPTs, so a single systematic review can be checked interactively without an API key or any programmatic setup:
+The evaluation prompt is published in this repository, so a single systematic review can be checked interactively in any chat assistant (ChatGPT, Claude, Gemini, and others) without an API key or any programmatic setup:
 
-- **PRISMA checker GPTs**: [https://chatgpt.com/g/g-690d3c3487988191ac6a4870545c4bd3-prisma-checker-gpts](https://chatgpt.com/g/g-690d3c3487988191ac6a4870545c4bd3-prisma-checker-gpts)
+- **PRISMA 2020 checker prompt**: [`prompts/prisma_checker_prompt.md`](prompts/prisma_checker_prompt.md) (usage steps and the full prompt with both checklists)
 
-The GPTs is a convenience deployment of the same prompt and is not part of the locked benchmark pipeline; its output is not covered by the accuracy figures in the leaderboard or the paper, which were produced through the API pipeline in this repository.
+This prompt replaces the former *PRISMA checker GPTs* on ChatGPT, which is no longer available. It is a convenience version of the evaluation prompt and is not part of the locked benchmark pipeline; its output is not covered by the accuracy figures in the leaderboard or the paper, which were produced through the API pipeline in this repository.
 
 ## Raw data access
 
